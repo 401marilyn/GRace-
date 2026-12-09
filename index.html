@@ -4,118 +4,232 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Room for Hope</title>
+<title>Daily Poetry</title>
 <style>
 body {
- background: white;
- color: black;
- font-family: Georgia, serif;
- text-align: center;
- margin: 20px;
+    background: white;
+    color: black;
+    text-align: center;
+    font-family: Georgia, serif;
+    margin: 18px;
 }
-h1 {font-size: 30px;}
-#date {font-size: 20px;}
-#clock {font-size: 48px;}
-#poem {
- font-size: 21px;
- line-height: 1.6;
- white-space: pre-wrap;
- text-align: left;
- margin: 25px auto;
- max-width: 600px;
+#header {
+    font-size: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #aaa;
 }
-#author {font-style: italic;}
-hr {border: 0; border-top: 1px solid black;}
+#title {
+    font-size: 25px;
+    margin-top: 25px;
+}
+#content {
+    font-size: 20px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+}
+#author {
+    font-size: 12px;
+    font-style: italic;
+    margin-top: 18px;
+}
 </style>
 </head>
 <body>
 
-<h1>Room for Hope</h1>
-<div id="date"></div>
-<div id="clock"></div>
-
-<hr>
-<h2>A Moment for Poetry</h2>
-<h2 id="title"></h2>
+<div id="header"></div>
+<h1 id="title"></h1>
+<div id="content"></div>
 <div id="author"></div>
-<div id="poem"></div>
-<hr>
-
-<p>One day. One poem. One moment.</p>
 
 <script>
-var poems = [
-[
-"Hope is the thing with feathers",
-"Emily Dickinson",
-"Hope is the thing with feathers –\nThat perches in the soul –\nAnd sings the tune without the words –\nAnd never stops – at all –\n\nAnd sweetest – in the Gale – is heard –\nAnd sore must be the storm –\nThat could abash the little Bird\nThat kept so many warm –\n\nI've heard it in the chillest land –\nAnd on the strangest Sea –\nYet – never – in Extremity,\nIt asked a crumb – of me."
-],
-[
-"A Birthday",
-"Christina Rossetti",
-"My heart is like a singing bird\nWhose nest is in a watered shoot;\nMy heart is like an apple-tree\nWhose boughs are bent with thickset fruit;\nMy heart is like a rainbow shell\nThat paddles in a halcyon sea;\nMy heart is gladder than all these\nBecause my love is come to me.\n\nRaise me a dais of silk and down;\nHang it with vair and purple dyes;\nCarve it in doves and pomegranates,\nAnd peacocks with a hundred eyes;\nWork it in gold and silver grapes,\nIn leaves and silver fleurs-de-lys;\nBecause the birthday of my life\nIs come, my love is come to me."
-],
-[
-"Fire and Ice",
-"Robert Frost",
-"Some say the world will end in fire,\nSome say in ice.\nFrom what I've tasted of desire\nI hold with those who favor fire.\nBut if it had to perish twice,\nI think I know enough of hate\nTo say that for destruction ice\nIs also great\nAnd would suffice."
-],
-[
-"The Eagle",
-"Alfred, Lord Tennyson",
-"He clasps the crag with crooked hands;\nClose to the sun in lonely lands,\nRing'd with the azure world, he stands.\n\nThe wrinkled sea beneath him crawls;\nHe watches from his mountain walls,\nAnd like a thunderbolt he falls."
-],
-[
-"Dreams",
-"Langston Hughes",
-"Hold fast to dreams\nFor if dreams die\nLife is a broken-winged bird\nThat cannot fly.\n\nHold fast to dreams\nFor when dreams go\nLife is a barren field\nFrozen with snow."
-],
-[
-"To Autumn (excerpt)",
-"John Keats",
-"Season of mists and mellow fruitfulness,\nClose bosom-friend of the maturing sun;\nConspiring with him how to load and bless\nWith fruit the vines that round the thatch-eves run;\nTo bend with apples the moss'd cottage-trees,\nAnd fill all fruit with ripeness to the core;\nTo swell the gourd, and plump the hazel shells\nWith a sweet kernel; to set budding more,\nAnd still more, later flowers for the bees,\nUntil they think warm days will never cease,\nFor summer has o'er-brimm'd their clammy cells."
-],
-[
-"Who Has Seen the Wind?",
-"Christina Rossetti",
-"Who has seen the wind?\nNeither I nor you:\nBut when the leaves hang trembling,\nThe wind is passing through.\n\nWho has seen the wind?\nNeither you nor I:\nBut when the trees bow down their heads,\nThe wind is passing by."
-]
+var morningPoems = [
+    [
+        "Fire and Ice",
+        "Some say the world will end in fire,\nSome say in ice.\nFrom what I've tasted of desire\nI hold with those who favor fire.\nBut if it had to perish twice,\nI think I know enough of hate\nTo say that for destruction ice\nIs also great\nAnd would suffice.",
+        "Robert Frost"
+    ],
+    [
+        "Hope",
+        "Hope is the thing with feathers\nThat perches in the soul,\nAnd sings the tune without the words,\nAnd never stops at all.",
+        "Emily Dickinson — excerpt"
+    ],
+    [
+        "The Rainbow",
+        "My heart leaps up when I behold\nA rainbow in the sky:\nSo was it when my life began;\nSo is it now I am a man;\nSo be it when I shall grow old,\nOr let me die!\nThe Child is father of the Man;\nAnd I could wish my days to be\nBound each to each by natural piety.",
+        "William Wordsworth"
+    ],
+    [
+        "Leisure",
+        "What is this life if, full of care,\nWe have no time to stand and stare.\n\nNo time to stand beneath the boughs\nAnd stare as long as sheep or cows.",
+        "W. H. Davies — excerpt"
+    ],
+    [
+        "A Birthday",
+        "My heart is like a singing bird\nWhose nest is in a watered shoot;\nMy heart is like an apple-tree\nWhose boughs are bent with thickset fruit;",
+        "Christina Rossetti — excerpt"
+    ],
+    [
+        "The Road Not Taken",
+        "Two roads diverged in a wood, and I—\nI took the one less traveled by,\nAnd that has made all the difference.",
+        "Robert Frost — excerpt"
+    ],
+    [
+        "The Daffodils",
+        "I wandered lonely as a cloud\nThat floats on high o'er vales and hills,\nWhen all at once I saw a crowd,\nA host, of golden daffodils;",
+        "William Wordsworth — excerpt"
+    ]
 ];
 
-var days = ["Sunday","Monday","Tuesday",
-"Wednesday","Thursday","Friday","Saturday"];
+var eveningPoems = [
+    [
+        "A Dream Within a Dream",
+        "All that we see or seem\nIs but a dream within a dream.",
+        "Edgar Allan Poe — excerpt"
+    ],
+    [
+        "Remember",
+        "Yet if you should forget me for a while\nAnd afterwards remember, do not grieve:",
+        "Christina Rossetti — excerpt"
+    ],
+    [
+        "A Quiet Night",
+        "The moon rests upon the water,\nThe evening folds away the light.\nThe world grows still around me,\nAnd gently welcomes in the night.",
+        "Original poem"
+    ],
+    [
+        "To the Moon",
+        "Art thou pale for weariness\nOf climbing heaven and gazing on the earth,\nWandering companionless\nAmong the stars that have a different birth,",
+        "Percy Bysshe Shelley — excerpt"
+    ],
+    [
+        "The Moon",
+        "The moon has a face like the clock in the hall;\nShe shines on thieves on the garden wall,\nOn streets and fields and harbour quays,\nAnd birdies asleep in the forks of the trees.",
+        "Robert Louis Stevenson — excerpt"
+    ],
+    [
+        "When You Are Old",
+        "When you are old and grey and full of sleep,\nAnd nodding by the fire, take down this book,\nAnd slowly read, and dream of the soft look\nYour eyes had once, and of their shadows deep;",
+        "W. B. Yeats — excerpt"
+    ],
+    [
+        "Stopping by Woods on a Snowy Evening",
+        "The woods are lovely, dark and deep,\nBut I have promises to keep,\nAnd miles to go before I sleep,\nAnd miles to go before I sleep.",
+        "Robert Frost — excerpt"
+    ]
+];
 
-var months = ["January","February","March",
-"April","May","June","July","August",
-"September","October","November","December"];
+var temperature = "";
+var weatherTime = 0;
 
-function update() {
- var now = new Date();
- var d = new Date(now.getTime() - 21600000);
+var days = [
+    "Sunday", "Monday", "Tuesday",
+    "Wednesday", "Thursday",
+    "Friday", "Saturday"
+];
 
- var h = d.getUTCHours();
- var m = d.getUTCMinutes();
- var ampm = h >= 12 ? "PM" : "AM";
+function updateDisplay() {
 
- document.getElementById("date").textContent =
- days[d.getUTCDay()] + ", " +
- months[d.getUTCMonth()] + " " +
- d.getUTCDate() + ", " + d.getUTCFullYear();
+    var now = new Date();
+    var local = new Date(
+        now.getTime() - 6 * 60 * 60 * 1000
+    );
 
- document.getElementById("clock").textContent =
- (h % 12 || 12) + ":" +
- (m < 10 ? "0" : "") + m + " " + ampm;
+    var hour = local.getUTCHours();
+    var minute = local.getUTCMinutes();
+    var day = local.getUTCDay();
 
- var p = poems[d.getUTCDay()];
+    var index = Math.floor(
+        local.getTime() / 86400000
+    );
 
- document.getElementById("title").textContent = p[0];
- document.getElementById("author").textContent = p[1];
- document.getElementById("poem").textContent = p[2];
+    var header = document.getElementById("header");
+    var title = document.getElementById("title");
+    var content = document.getElementById("content");
+    var author = document.getElementById("author");
+
+    var poem;
+
+    if (hour < 12) {
+
+        var displayHour = hour % 12 || 12;
+        var displayMinute =
+            minute < 10 ? "0" + minute : minute;
+
+        header.style.display = "block";
+
+        var freshWeather =
+            now.getTime() - weatherTime < 3600000;
+
+        header.textContent =
+            days[day] + " · " +
+            displayHour + ":" +
+            displayMinute + " AM" +
+            (temperature && freshWeather ?
+            " · " + temperature : "");
+
+        poem = morningPoems[
+            index % morningPoems.length
+        ];
+
+    } else {
+
+        header.style.display = "none";
+
+        poem = eveningPoems[
+            index % eveningPoems.length
+        ];
+    }
+
+    title.textContent = poem[0];
+    content.textContent = poem[1];
+    author.textContent = poem[2];
 }
 
-update();
-setInterval(update, 30000);
-</script>
+function getWeather() {
 
+    try {
+
+        var request = new XMLHttpRequest();
+
+        request.open(
+            "GET",
+            "https://api.open-meteo.com/v1/forecast?latitude=52.13&longitude=-106.67&current=temperature_2m",
+            true
+        );
+
+        request.onload = function() {
+
+            try {
+
+                if (request.status === 200) {
+
+                    var data = JSON.parse(
+                        request.responseText
+                    );
+
+                    temperature = Math.round(
+                        data.current.temperature_2m
+                    ) + "°C";
+
+                    weatherTime = new Date().getTime();
+
+                    updateDisplay();
+                }
+
+            } catch (error) {}
+        };
+
+        request.send();
+
+    } catch (error) {}
+}
+
+updateDisplay();
+getWeather();
+
+setInterval(updateDisplay, 30000);
+setInterval(getWeather, 1800000);
+
+</script>
 </body>
 </html>
