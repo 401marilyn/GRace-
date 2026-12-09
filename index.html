@@ -1,43 +1,30 @@
 
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daily Poetry</title><style>
-*{box-sizing:border-box}body{margin:0;padding:10px;background:#fff;color:#000;font-family:Georgia,serif}#header{display:table;width:100%;font-family:Arial,sans-serif}#header>div{display:table-cell;vertical-align:top;width:25%}#header #event{width:50%;text-align:center;padding:0 4px}#weather{text-align:right}.small{font-size:12px}.big{font-size:22px}.count{font-size:32px;font-weight:bold}#sun,#greeting{text-align:center;font:12px Arial;margin:6px 0}#top{border-bottom:1px solid #888;padding-bottom:8px}h1{font-size:30px;text-align:center;margin:20px 0 16px}#poem{font-size:28px;line-height:1.3;white-space:pre-wrap;overflow-wrap:break-word}#author{font-size:14px;font-style:italic;text-align:center;margin-top:16px}#reading{max-width:680px;margin:auto}#more{text-align:center;margin-top:12px;font:12px Arial}a{color:#333}
-</style></head><body><div id="top"><div id="header"><div><div id="weekday" class="small"></div><div id="clock" class="big"></div></div><div id="event"></div><div id="weather"><div class="small">Saskatoon</div><div id="temp" class="big">—</div><div id="destination"></div></div></div><div id="sun"></div><div id="greeting"></div></div><main id="reading"><h1 id="title"></h1><div id="poem"></div><div id="author"></div></main><script>
-(function(){
-var retirement='2027-08-31';
-var trips=[['2026-12-24','2027-01-01','Palm Springs',33.83,-116.55,'2026-12-31'],['2027-01-07','2027-01-11','Calgary',51.05,-114.07,'2027-01-11'],['2027-02-04','2027-02-08','Calgary',51.05,-114.07,'2027-02-08']];
-var birthdays=[['02-06','Your birthday','Happy Birthday!'],['04-04',"Husband’s birthday",'Happy Birthday!'],['05-18','Our anniversary','Happy Anniversary!']];
-var edos=['2027-01-01','2027-01-22'];
-var holidays={'01-01':'Happy New Year!','02-15':'Enjoy Family Day!','03-26':'A peaceful Good Friday','03-29':'Enjoy Easter Monday!','05-24':'Enjoy Victoria Day!','07-01':'Happy Canada Day!','08-02':'Enjoy Saskatchewan Day!','09-06':'Enjoy Labour Day!','09-30':'A day to reflect and remember','10-11':'Happy Thanksgiving!','11-11':'Lest we forget','12-25':'Merry Christmas!','12-26':'Enjoy Boxing Day!'};
-var seasons={'2026-12-21':['Welcome, winter!','winter'],'2027-03-20':['Welcome, spring!','spring'],'2027-06-21':['Welcome, summer!','summer'],'2027-09-22':['Welcome, autumn!','autumn'],'2027-12-21':['Welcome, winter!','winter']};
-var nawruz='2027-03-21'; // Confirm against local Baha'i calendar.
-var poems=[
-['Hope','“Hope” is the thing with feathers —\nThat perches in the soul —\nAnd sings the tune without the words —\nAnd never stops — at all —','Emily Dickinson · excerpt'],
-['A Light Exists in Spring','A Light exists in Spring\nNot present on the Year\nAt any other period —\nWhen March is scarcely here','Emily Dickinson · excerpt'],
-['The Sky','The Sky is low — the Clouds are mean.\nA Travelling Flake of Snow\nAcross a Barn or through a Rut\nDebates if it will go —','Emily Dickinson · excerpt'],
-['The Heart','The Heart asks Pleasure — first —\nAnd then — Excuse from Pain —\nAnd then — those little Anodynes\nThat deaden suffering —','Emily Dickinson · excerpt'],
-['A Birthday','My heart is like a singing bird\nWhose nest is in a watered shoot;\nMy heart is like an apple-tree\nWhose boughs are bent with thickset fruit;','Christina Rossetti · excerpt'],
-['Who Has Seen the Wind?','Who has seen the wind?\nNeither I nor you:\nBut when the leaves hang trembling,\nThe wind is passing through.','Christina Rossetti · excerpt'],
-['Remember','Yet if you should forget me for a while\nAnd afterwards remember, do not grieve:','Christina Rossetti · excerpt'],
-['A Green Cornfield','The earth was green, the sky was blue:\nI saw and heard one sunny morn\nA skylark hang between the two,\nA singing speck above the corn;','Christina Rossetti · excerpt'],
-['My Heart Leaps Up','My heart leaps up when I behold\nA rainbow in the sky:','William Wordsworth · excerpt'],
-['Daffodils','For oft, when on my couch I lie\nIn vacant or in pensive mood,\nThey flash upon that inward eye\nWhich is the bliss of solitude;','William Wordsworth · excerpt'],
-['The Rainbow','The Child is father of the Man;\nAnd I could wish my days to be\nBound each to each by natural piety.','William Wordsworth · excerpt'],
-['The Quiet Hour','The day grows still.\nBeyond the window,\nthe fading light\nrests upon the earth.','Original reflection'],
-['The Ordinary','Somewhere in this ordinary day\nthere will be a moment\nworth remembering.','Original reflection'],
-['An Open Door','There are people\nyou have not yet met\nwhose laughter\nwill one day be familiar.','Original reflection'],
-['The Road Ahead','There are mornings\nyou have yet to meet,\nand paths\nyou have yet to wander.','Original reflection'],
-['The Life Between','Between what has been\nand what will be,\nthere is this day.','Original reflection']];
-var special={spring:[poems[1],['Spring','A little more light.\nA little more warmth.\nThe earth begins again.','Original reflection']],summer:[poems[7],['Summer Light','The long evening\nholds the warmth\nof a generous sun.','Original reflection']],autumn:[['Autumn','The trees release\nwhat they have held\nthrough summer.','Original reflection'],['Letting Go','The leaves fall softly.\nThe earth makes room\nfor another season.','Original reflection']],winter:[poems[2],['The Returning Light','On the longest night\nthe world grows still.\nThe light will return.','Original reflection']],memory:[['Enduring Love','Love does not end\nwhen footsteps fade.\nIt lives in the ordinary\nmoments we remember.','Original reflection'],poems[6]],birthday:[poems[4],['Another Year','There are still mornings\nwaiting to be discovered.','Original reflection']],anniversary:[['A Shared Life','Love lives quietly\nin the ordinary hours,\nin familiar footsteps\nand the comfort of returning.','Original reflection'],poems[4]],nawruz:[['Naw-Rúz Prayer','Praised be Thou, O my God, that Thou hast ordained Naw-Rúz as a festival unto those who have observed the fast for love of Thee','Bahá’u’lláh · prayer excerpt'],['Prayer','O God! Refresh and gladden my spirit. Purify my heart. Illumine my powers.','‘Abdu’l-Bahá · prayer excerpt']],retirement:[poems[14],poems[15]],christmas:[['Christmas','May the quiet of this day\nmake room for love\nand the warmth of companionship.','Original reflection'],poems[11]],newyear:[poems[14],poems[15]]};
-function el(id){return document.getElementById(id)}function put(id,s){el(id).textContent=s}function pad(n){return n<10?'0'+n:''+n}function day(s){return Date.parse(s+'T00:00:00Z')/86400000}function diff(a,b){return day(b)-day(a)}function local(){return new Date(new Date().getTime()-21600000)}function request(url,cb){try{var x=new XMLHttpRequest();x.open('GET',url,true);x.onreadystatechange=function(){if(x.readyState===4&&x.status===200){try{cb(JSON.parse(x.responseText))}catch(e){}}};x.send()}catch(e){}}
-var weatherKey='',lastFetch=0,lastSun='',lastTemp='—',destTemp='—';
-function weather(date,trip){var key=date+(trip?trip[2]:'');if(key===weatherKey&&Date.now()-lastFetch<1800000)return;weatherKey=key;lastFetch=Date.now();request('https://api.open-meteo.com/v1/forecast?latitude=52.13&longitude=-106.67&current_weather=true&daily=sunrise,sunset&timezone=America%2FRegina&forecast_days=1',function(d){lastTemp=Math.round(d.current_weather.temperature)+'°C';if(d.daily)lastSun='Sunrise '+d.daily.sunrise[0].slice(-5)+' · Sunset '+d.daily.sunset[0].slice(-5);render()});destTemp='—';if(trip)request('https://api.open-meteo.com/v1/forecast?latitude='+trip[3]+'&longitude='+trip[4]+'&current_weather=true',function(d){destTemp=Math.round(d.current_weather.temperature)+'°C';render()})}
-function render(){var n=local(),y=n.getUTCFullYear(),md=pad(n.getUTCMonth()+1)+'-'+pad(n.getUTCDate()),date=y+'-'+md,h=n.getUTCHours(),pm=h>=12,i,t,b,delta,trip=null,event='',greetings=[],kind='',count=null,label='';put('weekday',['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][n.getUTCDay()]);put('clock',(h%12||12)+':'+pad(n.getUTCMinutes()));el('top').style.display=pm?'none':'block';
-for(i=0;i<trips.length;i++){t=trips[i];delta=diff(date,t[0]);if(delta>=0&&delta<=14){if(delta===0)event='Safe travels!';else{count=delta;label='Days to '+t[2]}if(delta<=2)trip=t;break}if(date>t[0]&&date<=t[1]){event=(date===t[5]||date===t[1])?'Safe travels!':'Enjoy your holiday!';trip=t;break}}
-for(i=0;i<birthdays.length;i++){b=birthdays[i];var bd=y+'-'+b[0];if(bd<date)bd=(y+1)+'-'+b[0];delta=diff(date,bd);if(delta===0){greetings.push(b[2]);kind=i===2?'anniversary':'birthday'}else if(delta<=7&&count===null&&!event){count=delta;label='Days to '+b[1]}}
-if(!event&&count===null){delta=diff(date,retirement);if(delta>0){count=delta;label='Days to retirement'}else if(delta===0){event='Happy retirement!';kind='retirement'}}
-if(seasons[date]){greetings.push(seasons[date][0]);kind=seasons[date][1]}if(date===nawruz){greetings.push('Happy Naw-Rúz!');kind='nawruz'}if(md==='05-01'||md==='08-14')kind='memory';if(md==='12-25')kind='christmas';if(md==='01-01')kind='newyear';if(y===2027&&holidays[md])greetings.push(holidays[md]);if(edos.indexOf(date)!==-1)greetings.push('Enjoy your day off!');
-el('event').innerHTML=count!==null?'<div class="count">'+count+'</div><div class="small">'+label+'</div>':'<div class="big">'+event+'</div>';put('greeting',greetings.join(' · '));put('temp',lastTemp);el('destination').innerHTML=trip?'<div class="small">'+trip[2]+'</div><div class="big">'+destTemp+'</div>':'';put('sun',date>='2027-01-15'&&date<nawruz?lastSun:'');el('sun').style.display=el('sun').textContent?'block':'none';el('greeting').style.display=greetings.length?'block':'none';
-var idx=((day(date)*2+(pm?1:0))%poems.length+poems.length)%poems.length;var p=kind&&special[kind]?special[kind][pm?1:0]:poems[idx];put('title',p[0]);put('poem',p[1]);put('author',p[2]);var size=28;el('poem').style.fontSize=size+'px';var available=window.innerHeight||document.documentElement.clientHeight;while(size>20&&document.body.scrollHeight>available){size--;el('poem').style.fontSize=size+'px'}if(!pm)weather(date,trip)}
-render();setInterval(render,30000);
-})();</script></body></html>
+
+<style>
+h1 {
+  font-size: 48px !important;
+  margin-top: 45px;
+  margin-bottom: 35px;
+}
+#poem {
+  font-size: 44px !important;
+  line-height: 1.5;
+  text-align: center;
+}
+#author {
+  font-size: 24px !important;
+  margin-top: 30px;
+}
+.big {
+  font-size: 32px;
+}
+.small {
+  font-size: 20px;
+}
+.count {
+  font-size: 46px;
+}
+#sun, #greeting {
+  font-size: 20px;
+}
+</style>
