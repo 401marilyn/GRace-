@@ -1,33 +1,121 @@
+
 <!DOCTYPE html>
 <html>
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Room for Hope</title>
 <style>
-body {background:white;color:black;text-align:center;font-family:Georgia,serif;padding:15px;}
-#clock {font-size:72px;}
-#date {font-size:24px;}
-h1 {font-size:32px;}
-a {color:black;font-size:24px;}
+body {
+ background: white;
+ color: black;
+ font-family: Georgia, serif;
+ text-align: center;
+ margin: 20px;
+}
+h1 {font-size: 30px;}
+#date {font-size: 20px;}
+#clock {font-size: 48px;}
+#poem {
+ font-size: 21px;
+ line-height: 1.6;
+ white-space: pre-wrap;
+ text-align: left;
+ margin: 25px auto;
+ max-width: 600px;
+}
+#author {font-style: italic;}
+hr {border: 0; border-top: 1px solid black;}
 </style>
 </head>
 <body>
+
 <h1>Room for Hope</h1>
 <div id="date"></div>
 <div id="clock"></div>
+
 <hr>
 <h2>A Moment for Poetry</h2>
-<a href="https://poets.org/poem-a-day">Read Today's Poem</a>
+<h2 id="title"></h2>
+<div id="author"></div>
+<div id="poem"></div>
 <hr>
+
 <p>One day. One poem. One moment.</p>
+
 <script>
-function update(){
-var d=new Date();
-document.getElementById("date").innerHTML=d.toDateString();
-document.getElementById("clock").innerHTML=d.toLocaleTimeString().replace(/:\d\d( |$)/,"$1");
+var poems = [
+[
+"Hope is the thing with feathers",
+"Emily Dickinson",
+"Hope is the thing with feathers –\nThat perches in the soul –\nAnd sings the tune without the words –\nAnd never stops – at all –\n\nAnd sweetest – in the Gale – is heard –\nAnd sore must be the storm –\nThat could abash the little Bird\nThat kept so many warm –\n\nI've heard it in the chillest land –\nAnd on the strangest Sea –\nYet – never – in Extremity,\nIt asked a crumb – of me."
+],
+[
+"A Birthday",
+"Christina Rossetti",
+"My heart is like a singing bird\nWhose nest is in a watered shoot;\nMy heart is like an apple-tree\nWhose boughs are bent with thickset fruit;\nMy heart is like a rainbow shell\nThat paddles in a halcyon sea;\nMy heart is gladder than all these\nBecause my love is come to me.\n\nRaise me a dais of silk and down;\nHang it with vair and purple dyes;\nCarve it in doves and pomegranates,\nAnd peacocks with a hundred eyes;\nWork it in gold and silver grapes,\nIn leaves and silver fleurs-de-lys;\nBecause the birthday of my life\nIs come, my love is come to me."
+],
+[
+"Fire and Ice",
+"Robert Frost",
+"Some say the world will end in fire,\nSome say in ice.\nFrom what I've tasted of desire\nI hold with those who favor fire.\nBut if it had to perish twice,\nI think I know enough of hate\nTo say that for destruction ice\nIs also great\nAnd would suffice."
+],
+[
+"The Eagle",
+"Alfred, Lord Tennyson",
+"He clasps the crag with crooked hands;\nClose to the sun in lonely lands,\nRing'd with the azure world, he stands.\n\nThe wrinkled sea beneath him crawls;\nHe watches from his mountain walls,\nAnd like a thunderbolt he falls."
+],
+[
+"Dreams",
+"Langston Hughes",
+"Hold fast to dreams\nFor if dreams die\nLife is a broken-winged bird\nThat cannot fly.\n\nHold fast to dreams\nFor when dreams go\nLife is a barren field\nFrozen with snow."
+],
+[
+"To Autumn (excerpt)",
+"John Keats",
+"Season of mists and mellow fruitfulness,\nClose bosom-friend of the maturing sun;\nConspiring with him how to load and bless\nWith fruit the vines that round the thatch-eves run;\nTo bend with apples the moss'd cottage-trees,\nAnd fill all fruit with ripeness to the core;\nTo swell the gourd, and plump the hazel shells\nWith a sweet kernel; to set budding more,\nAnd still more, later flowers for the bees,\nUntil they think warm days will never cease,\nFor summer has o'er-brimm'd their clammy cells."
+],
+[
+"Who Has Seen the Wind?",
+"Christina Rossetti",
+"Who has seen the wind?\nNeither I nor you:\nBut when the leaves hang trembling,\nThe wind is passing through.\n\nWho has seen the wind?\nNeither you nor I:\nBut when the trees bow down their heads,\nThe wind is passing by."
+]
+];
+
+var days = ["Sunday","Monday","Tuesday",
+"Wednesday","Thursday","Friday","Saturday"];
+
+var months = ["January","February","March",
+"April","May","June","July","August",
+"September","October","November","December"];
+
+function update() {
+ var now = new Date();
+ var d = new Date(now.getTime() - 21600000);
+
+ var h = d.getUTCHours();
+ var m = d.getUTCMinutes();
+ var ampm = h >= 12 ? "PM" : "AM";
+
+ document.getElementById("date").textContent =
+ days[d.getUTCDay()] + ", " +
+ months[d.getUTCMonth()] + " " +
+ d.getUTCDate() + ", " + d.getUTCFullYear();
+
+ document.getElementById("clock").textContent =
+ (h % 12 || 12) + ":" +
+ (m < 10 ? "0" : "") + m + " " + ampm;
+
+ var p = poems[d.getUTCDay()];
+
+ document.getElementById("title").textContent = p[0];
+ document.getElementById("author").textContent = p[1];
+ document.getElementById("poem").textContent = p[2];
 }
+
 update();
-setInterval(update,1000);
+setInterval(update, 30000);
 </script>
+
 </body>
 </html>
