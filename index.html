@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room for Hope</title>
+<style>
+body {background:white;color:black;text-align:center;font-family:Georgia,serif;padding:15px;}
+#clock {font-size:72px;}
+#date {font-size:24px;}
+h1 {font-size:32px;}
+a {color:black;font-size:24px;}
+</style>
+</head>
+<body>
+<h1>Room for Hope</h1>
+<div id="date"></div>
+<div id="clock"></div>
+<hr>
+<h2>A Moment for Poetry</h2>
+<a href="https://poets.org/poem-a-day">Read Today's Poem</a>
+<hr>
+<p>One day. One poem. One moment.</p>
+<script>
+function update(){
+var d=new Date();
+document.getElementById("date").innerHTML=d.toDateString();
+document.getElementById("clock").innerHTML=d.toLocaleTimeString().replace(/:\d\d( |$)/,"$1");
+}
+update();
+setInterval(update,1000);
+</script>
+</body>
+</html>
