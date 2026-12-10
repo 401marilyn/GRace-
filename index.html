@@ -142,6 +142,11 @@ render();
 });
 }
 
+var friendlyAuthors=["Wordsworth, William","Blake, William","Rossetti, Christina Georgina","Stevenson, Robert Louis","Whitman, Walt","Emerson, Ralph Waldo","Longfellow, Henry Wadsworth","Lowell, Amy","Lowell, James Russell","Browning, Elizabeth Barrett","Hardy, Thomas","Dickinson, Emily","Teasdale, Sara","Hopkins, Gerard Manley","Henley, William Ernest","Keats, John","Shelley, Percy Bysshe","Brooke, Rupert"];
+var friendlyNames=["William Wordsworth","William Blake","Christina Rossetti","Robert Louis Stevenson","Walt Whitman","Ralph Waldo Emerson","Henry Wadsworth Longfellow","Amy Lowell","James Russell Lowell","Elizabeth Barrett Browning","Thomas Hardy","Emily Dickinson","Sara Teasdale","Gerard Manley Hopkins","William Ernest Henley","John Keats","Percy Bysshe Shelley","Rupert Brooke"];
+var oldLanguage=/\b(thou|thee|thy|thine|hath|doth|shalt|art thou|wilt|hast|didst|wouldst|o'er|e'er|ere|unto|whilst|ye|tis|twas)\b/i;
+var friendlyTheme=/\b(hope|love|friend\w*|heart|home|garden|flower\w*|tree\w*|bird\w*|sky|sun\w*|moon\w*|star\w*|sea|river|rain|snow|spring|summer|autumn|winter|morning|evening|light|dream\w*|joy|peace|quiet|life|walk\w*|wind|cloud\w*)\b/i;
+var harshTheme=/\b(slave|slavery|battle|sword|blood|war|hell|damn)\b/i;
 var onlinePoems=null, onlineLoading=false, onlineAttempt=0;
 function loadPoetry(){
  if(onlinePoems||onlineLoading||Date.now()-onlineAttempt<1800000)return;
@@ -162,9 +167,13 @@ function loadPoetry(){
  if(!p||typeof p.title!=='string'||typeof p.author!=='string'||!Array.isArray(p.lines))continue;
  var body=p.lines.join('\n'),key=p.author+'|'+p.title;
  if(body.length>950||body.length<40||p.lines.length>14||seen[key])continue;
- seen[key]=true;list.push([p.title,body,p.author]);
+ var a=friendlyAuthors.indexOf(p.author);
+ if(a<0||oldLanguage.test(p.title+' '+body)||!friendlyTheme.test(p.title+' '+body)||harshTheme.test(p.title+' '+body)||body.length>650)continue;
+ seen[key]=true;list.push([p.title,body,friendlyNames[a]]);
  }
  list.sort(function(a,b){var x=a[2]+'|'+a[0],y=b[2]+'|'+b[0];return x<y?-1:x>y?1:0});
+ var seed=42;
+ for(var j=list.length-1;j>0;j--){seed=(seed*1664525+1013904223)>>>0;var k=seed%(j+1),tmp=list[j];list[j]=list[k];list[k]=tmp;}
  if(list.length>=2){onlinePoems=list;render();}
  }catch(e){}
  };
