@@ -13,19 +13,24 @@ jobs:
       - name: Import short poems
         run: |
           python - <<'PY'
-          import urllib.request,json
+          import urllib.request,json,random
+          url='https://huggingface.co/datasets/Alogotron/poetry-corpus/resolve/main/poetry_corpus.jsonl'
           poems={}
-          for n in (8,10,12,14):
-              with urllib.request.urlopen('https://poetrydb.org/linecount/'+str(n),timeout=45) as r:
-                  data=json.load(r)
-              for p in data:
-                  body='\n'.join(p['lines'])
-                  if 40<=len(body)<=950:
-                      poems[(p['author'],p['title'])]=[p['title'],body,p['author']]
+          with urllib.request.urlopen(url,timeout=120) as r:
+              for line in r:
+                  p=json.loads(line)
+                  title=p.get('title','')
+                  author=p.get('author','')
+                  body=p.get('text','').strip()
+                  if title and author and 4<=len(body.splitlines())<=14 and 40<=len(body)<=650:
+                      poems[(author,title)]=[title,body,author]
           if len(poems)<2:
               raise RuntimeError('No usable poems')
+          rows=[poems[k] for k in sorted(poems)]
+          random.Random(42).shuffle(rows)
           with open('poems.json','w',encoding='utf-8') as f:
-              json.dump([poems[k] for k in sorted(poems)],f,ensure_ascii=False)
+              json.dump(rows,f,ensure_ascii=False)
+          print('Imported',len(rows),'poems')
           PY
       - name: Save collection
         run: |
