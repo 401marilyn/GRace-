@@ -141,6 +141,37 @@ destTemp=Math.round(d.current_weather.temperature)+'°C';
 render();
 });
 }
+
+var onlinePoems=null, onlineLoading=false, onlineAttempt=0;
+function loadPoetry(){
+ if(onlinePoems||onlineLoading||Date.now()-onlineAttempt<1800000)return;
+ onlineLoading=true;onlineAttempt=Date.now();
+ try{
+ var x=new XMLHttpRequest();
+ x.open('GET','https://poetrydb.org/linecount/12',true);
+ x.timeout=15000;
+ x.onload=function(){
+ onlineLoading=false;
+ if(x.status!==200)return;
+ try{
+ var raw=JSON.parse(x.responseText), list=[],seen={};
+ if(!Array.isArray(raw))return;
+ for(var i=0;i<raw.length;i++){
+ var p=raw[i];
+ if(!p||typeof p.title!=='string'||typeof p.author!=='string'||!Array.isArray(p.lines))continue;
+ var body=p.lines.join('\n'),key=p.author+'|'+p.title;
+ if(body.length>950||body.length<40||p.lines.length>14||seen[key])continue;
+ seen[key]=true;list.push([p.title,body,p.author]);
+ }
+ list.sort(function(a,b){var x=a[2]+'|'+a[0],y=b[2]+'|'+b[0];return x<y?-1:x>y?1:0});
+ if(list.length>=2){onlinePoems=list;render();}
+ }catch(e){}
+ };
+ x.onerror=x.ontimeout=function(){onlineLoading=false};
+ x.send();
+ }catch(e){onlineLoading=false;}
+}
+
 function render(){
 var n=local(),y=n.getUTCFullYear(),md=pad(n.getUTCMonth()+1)+'-'+pad(n.getUTCDate()),date=y+'-'+md,h=n.getUTCHours(),pm=h>=12,i,t,b,delta,trip=null,event='',greetings=[],kind='',count=null,label='';
 put('weekday',['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][n.getUTCDay()]);
@@ -200,7 +231,9 @@ put('sun',date>='2027-01-15'&&date<nawruz?lastSun:'');
 el('sun').style.display=el('sun').textContent?'block':'none';
 el('greeting').style.display=greetings.length?'block':'none';
 var idx=((day(date)*2+(pm?1:0))%poems.length+poems.length)%poems.length;
-var p=kind&&special[kind]?special[kind][pm?1:0]:poems[idx];
+var pool=onlinePoems||poems;
+var pick=((day(date)*2+(pm?1:0))%pool.length+pool.length)%pool.length;
+var p=kind&&special[kind]?special[kind][pm?1:0]:pool[pick];
 put('title',p[0]);
 put('poem',p[1]);
 put('author',p[2]);
@@ -212,6 +245,7 @@ size--;
 el('poem').style.fontSize=size+'px';
 }
 if(!pm)weather(date,trip);
+loadPoetry();
 }
 render();
 setInterval(render,30000);
