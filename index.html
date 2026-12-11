@@ -245,6 +245,7 @@ var idx=((day(date)*2+(pm?1:0))%poems.length+poems.length)%poems.length;
 var pool=contemporaryPoems;
 var pick=((day(date)*2+(pm?1:0))%pool.length+pool.length)%pool.length;
 var p=kind&&special[kind]?special[kind][pm?1:0]:pool[pick];
+if(md==='10-01'&&!pm)p=['October','I’m so glad I live in a world where there are Octobers.','L. M. Montgomery — Anne of Green Gables'];
 put('title',p[0]);
 put('poem',p[1]);
 put('author',p[2]);
