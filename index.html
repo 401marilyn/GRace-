@@ -12,12 +12,16 @@ body{margin:0;padding:10px;background:#fff;color:#000;font-family:Georgia,serif}
 #header>div{display:table-cell;vertical-align:top;width:25%}
 #header #event{width:50%;text-align:center;padding:0 4px}
 #weather{text-align:right}
-.small{font-size:20px}
-.big{font-size:32px}
-.count{font-size:46px;font-weight:bold}
+.small{font-size:26px}
+.big{font-size:40px}
+#clock{font-size:44px;font-weight:bold;white-space:nowrap}
+#weekday{font-size:28px}
+body.evening #event,body.evening #weather,body.evening #sun,body.evening #greeting{display:none!important}
+body.evening #header>div:first-child{width:100%;text-align:left}
+.count{font-size:54px;font-weight:bold}
 #sun,#greeting{text-align:center;font:20px Arial;margin:6px 0}
 #top{border-bottom:1px solid #888;padding-bottom:8px}
-h1{font-size:48px;text-align:center;margin:45px 0 35px}
+h1{font-size:54px;text-align:center;margin:45px 0 35px}
 #poem{font-size:44px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;text-align:center}
 #author{font-size:24px;font-style:italic;text-align:center;margin-top:30px}
 #reading{max-width:680px;margin:auto}
@@ -187,7 +191,8 @@ function render(){
 var n=local(),y=n.getUTCFullYear(),md=pad(n.getUTCMonth()+1)+'-'+pad(n.getUTCDate()),date=y+'-'+md,h=n.getUTCHours(),pm=h>=12,i,t,b,delta,trip=null,event='',greetings=[],kind='',count=null,label='';
 put('weekday',['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][n.getUTCDay()]);
 put('clock',(h%12||12)+':'+pad(n.getUTCMinutes()));
-el('top').style.display=pm?'none':'block';
+el('top').style.display='block';
+document.body.className=pm?'evening':'';
 for(i=0;i<trips.length;i++){
 t=trips[i];
 delta=diff(date,t[0]);
