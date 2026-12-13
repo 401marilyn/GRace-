@@ -25,6 +25,7 @@ h1{font-size:54px;text-align:center;margin:45px 0 35px}
 #poem{font-size:44px;line-height:1.4;white-space:pre-wrap;overflow-wrap:break-word;text-align:center}
 #author{font-size:24px;font-style:italic;text-align:center;margin-top:30px}
 #reading{max-width:680px;margin:auto}
+#winterDetails{font:20px Arial;line-height:1.25}#winterAlert{text-align:center;font:bold 22px Arial;margin:8px 0}body.compact h1{margin:18px 0 14px;font-size:44px}body.compact #author{margin-top:14px}
 </style>
 </head>
 <body>
@@ -32,10 +33,10 @@ h1{font-size:54px;text-align:center;margin:45px 0 35px}
 <div id="header">
 <div><div id="weekday" class="small"></div><div id="clock" class="big"></div></div>
 <div id="event"></div>
-<div id="weather"><div class="small">Saskatoon</div><div id="temp" class="big">—</div><div id="destination"></div></div>
+<div id="weather"><div class="small">Saskatoon</div><div id="temp" class="big">—</div><div id="winterDetails"></div><div id="destination"></div></div>
 </div>
 <div id="sun"></div>
-<div id="greeting"></div>
+<div id="greeting"></div><div id="winterAlert"></div>
 </div>
 <main id="reading">
 <h1 id="title"></h1>
@@ -129,13 +130,15 @@ x.send();
 }catch(e){}
 }
 var weatherKey='',lastFetch=0,lastSun='',lastTemp='—',destTemp='—';
+var winterData=null,winterStamp=0;
 function weather(date,trip){
 var key=date+(trip?trip[2]:'');
 if(key===weatherKey&&Date.now()-lastFetch<1800000)return;
 weatherKey=key;
 lastFetch=Date.now();
-request('https://api.open-meteo.com/v1/forecast?latitude=52.13&longitude=-106.67&current_weather=true&daily=sunrise,sunset&timezone=America%2FRegina&forecast_days=1',function(d){
+request('https://api.open-meteo.com/v1/forecast?latitude=52.13&longitude=-106.67&current_weather=true&current=apparent_temperature,wind_speed_10m,wind_gusts_10m,weather_code&daily=sunrise,sunset&timezone=America%2FRegina&forecast_days=1',function(d){
 lastTemp=Math.round(d.current_weather.temperature)+'°C';
+winterData=d.current||null;winterStamp=Date.now();
 if(d.daily)lastSun='Sunrise '+d.daily.sunrise[0].slice(-5)+' · Sunset '+d.daily.sunset[0].slice(-5);
 render();
 });
@@ -242,6 +245,26 @@ if(edos.indexOf(date)!==-1)greetings.push('Enjoy your day off!');
 el('event').innerHTML=count!==null?'<div class="count">'+count+'</div><div class="small">'+label+'</div>':'<div class="big">'+event+'</div>';
 put('greeting',greetings.join(' · '));
 put('temp',lastTemp);
+var away=false;
+for(var j=0;j<trips.length;j++){if(date>=trips[j][0]&&date<=trips[j][1])away=true;}
+var winter=!pm&&!away&&(md.slice(0,2)==='01'||md.slice(0,2)==='02');
+var workday=n.getUTCDay()>0&&n.getUTCDay()<6&&edos.indexOf(date)===-1&&!(y===2027&&holidays[md]);
+var caution='',details='',compact=false;
+if(winter&&winterData&&Date.now()-winterStamp<3600000){
+var w=winterData,c=w.weather_code;
+if(typeof w.apparent_temperature==='number'&&typeof w.wind_speed_10m==='number'&&typeof w.wind_gusts_10m==='number'){
+details='Feels like '+Math.round(w.apparent_temperature)+'°C\nWind '+Math.round(w.wind_speed_10m)+' km/h\nGusts '+Math.round(w.wind_gusts_10m)+' km/h';
+if(w.wind_gusts_10m>=70)caution='Strong wind conditions';
+if(w.apparent_temperature<=-40)caution+=(caution?' · ':'')+'Extreme wind chill';
+if([65,67,75,86].indexOf(c)!==-1)caution+=(caution?' · ':'')+'Heavy or freezing precipitation';
+if(workday&&[56,57,66,67,71,73,75,77,85,86].indexOf(c)!==-1)caution+=(caution?' · ':'')+'Possible slippery roads';
+}
+}
+put('winterDetails',details);el('winterDetails').style.whiteSpace='pre-line';
+put('winterAlert',caution?'Weather-based caution: '+caution:'');
+el('winterAlert').style.display=caution?'block':'none';
+compact=!!caution;
+if(compact)document.body.className+=' compact';
 el('destination').innerHTML=trip?'<div class="small">'+trip[2]+'</div><div class="big">'+destTemp+'</div>':'';
 put('sun',date>='2027-01-15'&&date<nawruz?lastSun:'');
 el('sun').style.display=el('sun').textContent?'block':'none';
@@ -251,6 +274,10 @@ var pool=contemporaryPoems;
 var pick=((day(date)*2+(pm?1:0))%pool.length+pool.length)%pool.length;
 var p=kind&&special[kind]?special[kind][pm?1:0]:pool[pick];
 if(md==='10-01'&&!pm)p=['October','I’m so glad I live in a world where there are Octobers.','L. M. Montgomery — Anne of Green Gables'];
+if(compact){
+var shortPool=pool.filter(function(q){return q[1].length<=120&&q[1].split('\n').length<=4&&q[0].length<=32;});
+if(shortPool.length)p=shortPool[((day(date)%shortPool.length)+shortPool.length)%shortPool.length];
+}
 put('title',p[0]);
 put('poem',p[1]);
 put('author',p[2]);
