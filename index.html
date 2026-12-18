@@ -26,6 +26,8 @@ h1{font-size:54px;text-align:center;margin:45px 0 35px}
 #author{font-size:24px;font-style:italic;text-align:center;margin-top:30px}
 #reading{max-width:680px;margin:auto}
 #winterDetails{font:20px Arial;line-height:1.25}#winterAlert{text-align:center;font:bold 22px Arial;margin:8px 0}body.compact h1{margin:18px 0 14px;font-size:44px}body.compact #author{margin-top:14px}
+body.vacation #event,body.vacation #weather,body.vacation #sun,body.vacation #greeting,body.vacation #winterAlert,body.vacation #reading{display:none!important}
+body.vacation #top{border:0}body.vacation #header>div:first-child{width:100%;text-align:center}body.vacation #weekday{font-size:32px;margin-top:45px}body.vacation #clock{font-size:76px;margin-top:18px}
 </style>
 </head>
 <body>
@@ -196,6 +198,12 @@ put('weekday',['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][n.getUTCDay()]);
 put('clock',(h%12||12)+':'+pad(n.getUTCMinutes()));
 el('top').style.display='block';
 document.body.className=pm?'evening':'';
+if(date>='2026-12-24'&&date<='2026-12-31'){
+document.body.className='vacation';
+put('weekday',['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][n.getUTCDay()]+', '+['January','February','March','April','May','June','July','August','September','October','November','December'][n.getUTCMonth()]+' '+n.getUTCDate()+', '+y);
+put('clock',(h%12||12)+':'+pad(n.getUTCMinutes())+(pm?' PM':' AM'));
+return;
+}
 for(i=0;i<trips.length;i++){
 t=trips[i];
 delta=diff(date,t[0]);
