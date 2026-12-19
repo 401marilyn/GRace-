@@ -298,8 +298,8 @@ if(sitter){
 var sitterTitles=[["If I can stop one Heart from breaking","The Snow Fairy"],["Hope","Winter Trees"],["The Bee Is Not Afraid of Me","The Lake Isle of Innisfree"],["Dust of Snow","Barter"],["The Pasture","Who Has Seen the Wind?"],["A Bird came down the Walk","The Moon"],["To Make a Prairie","Good Hours"],["A Green Cornfield","Auld Lang Syne"]];
 var sitterTitle=sitterTitles[n.getUTCDate()-24][pm?1:0];
 p=pool.filter(function(q){return q[0]===sitterTitle;})[0]||p;
-if(md==='12-24'&&!pm)p=['Welcome, Rebecca!','Thank you for taking care of our home and our little companions. We hope you enjoy your stay.','Marilyn & Scott'];
-if(md==='12-31'&&!pm)p=['Thank you, Rebecca!','Thank you for looking after our home and the dogs while we were away.','Marilyn & Scott'];
+if(md==='12-24'&&!pm)p=['Welcome, Rebecca!','Thank you for taking care of our home and our little companions. We hope you enjoy your stay.','Marilyn'];
+if(md==='12-31'&&!pm)p=['Thank you, Rebecca!','Thank you for looking after our home and the dogs while we were away.','Marilyn'];
 put('greeting','');el('greeting').style.display='none';el('event').innerHTML='';el('destination').innerHTML='';put('temp','');
 }
 put('title',p[0]);
