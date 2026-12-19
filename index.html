@@ -203,12 +203,7 @@ put('weekday',['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][n.getUTCDay()]);
 put('clock',(h%12||12)+':'+pad(n.getUTCMinutes()));
 el('top').style.display='block';
 document.body.className=pm?'evening':'';
-if(date>='2026-12-24'&&date<='2026-12-31'){
-document.body.className='vacation';
-put('weekday',['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][n.getUTCDay()]+', '+['January','February','March','April','May','June','July','August','September','October','November','December'][n.getUTCMonth()]+' '+n.getUTCDate()+', '+y);
-put('clock',(h%12||12)+':'+pad(n.getUTCMinutes())+(pm?' PM':' AM'));
-return;
-}
+var sitter=date>='2026-12-24'&&date<='2026-12-31';
 for(i=0;i<trips.length;i++){
 t=trips[i];
 delta=diff(date,t[0]);
@@ -299,6 +294,14 @@ var shortPool=pool.filter(function(q){return q[1].length<=120&&q[1].split('\n').
 if(shortPool.length)p=shortPool[((day(date)%shortPool.length)+shortPool.length)%shortPool.length];
 }
 if(md==='12-21')p=pm?(pool.filter(function(q){return q[0]==='Stopping by Woods on a Snowy Evening';})[0]||p):["The Darkling Thrush (excerpt)","So little cause for carolings\nOf such ecstatic sound\nWas written on terrestrial things\nAfar or nigh around,\nThat I could think there trembled through\nHis happy good-night air\nSome blessed Hope, whereof he knew\nAnd I was unaware.","Thomas Hardy"];
+if(sitter){
+var sitterTitles=[["If I can stop one Heart from breaking","The Snow Fairy"],["Hope","Winter Trees"],["The Bee Is Not Afraid of Me","The Lake Isle of Innisfree"],["Dust of Snow","Barter"],["The Pasture","Who Has Seen the Wind?"],["A Bird came down the Walk","The Moon"],["To Make a Prairie","Good Hours"],["A Green Cornfield","Auld Lang Syne"]];
+var sitterTitle=sitterTitles[n.getUTCDate()-24][pm?1:0];
+p=pool.filter(function(q){return q[0]===sitterTitle;})[0]||p;
+if(md==='12-24'&&!pm)p=['Welcome, Rebecca!','Thank you for taking care of our home and our little companions. We hope you enjoy your stay.','Marilyn & Scott'];
+if(md==='12-31'&&!pm)p=['Thank you, Rebecca!','Thank you for looking after our home and the dogs while we were away.','Marilyn & Scott'];
+put('greeting','');el('greeting').style.display='none';el('event').innerHTML='';el('destination').innerHTML='';put('temp','');
+}
 put('title',p[0]);
 put('poem',p[1]);
 put('author',p[2]);
@@ -310,7 +313,7 @@ while(size>(longReading?24:28)&&document.body.scrollHeight>available){
 size--;
 el('poem').style.fontSize=size+'px';
 }
-if(!pm)weather(date,trip);
+if(!pm&&!sitter)weather(date,trip);
 // Historical feed disabled for ordinary daily readings.
 }
 render();
